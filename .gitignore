@@ -1,0 +1,18 @@
+# build / mod output
+*.log
+*.dmp
+*.zip
+!docs/*.zip
+
+# local dev artifacts
+extracted/
+tools/
+backup/
+ue4ss/
+node_modules/
+package-lock.json
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

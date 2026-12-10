@@ -1,0 +1,186 @@
+[center][size=6][b]ZurgPassive[/b][/size][/center]
+[center][size=4]Zurgs can no longer touch the cat — achievements stay intact[/size][/center]
+[center][color=#888888]Stray (PC) · UE4SS Lua · v3.1.0 · by WorkBuddy AI[/color][/center]
+
+[line]
+
+[heading]What this does[/heading]
+Every Zurg in the game still spawns, still stands on the floor, still animates, and still dies to UV lamps normally. It simply can [b]never[/b] detect, collide with, or grab the cat again.
+
+No game file is modified. No asset is replaced. Everything is applied at runtime through the UE4SS Lua VM, and it is fully reversible with one key press ([b]F7[/b]).
+
+[table]
+[tr][th]Behaviour[/th][th]Vanilla[/th][th]With ZurgPassive[/th][/tr]
+[tr][td]Zurg chases / locks on to the cat[/td][td][color=#cc4444]yes[/color][/td][td][color=#44aa44]state forced to None[/color][/td][/tr]
+[tr][td]Zurg body contacts the cat[/td][td][color=#cc4444]yes[/color][/td][td][color=#44aa44]Pawn channel = Ignore[/color][/td][/tr]
+[tr][td]Zurg can grab / kill the cat[/td][td][color=#cc4444]yes[/color][/td][td][color=#44aa44]no contact source[/color][/td][/tr]
+[tr][td]Zurg walks on the ground normally[/td][td]yes[/td][td]unchanged[/td][/tr]
+[tr][td]Zurg dies to UV lamps[/td][td]yes[/td][td]unchanged[/td][/tr]
+[tr][td]Zurg visible / animated[/td][td]yes[/td][td]unchanged[/td][/tr]
+[/table]
+
+It does [b]not[/b] delete Zurgs, teleport them, stop their animation, or touch health/death logic.
+
+[line]
+
+[heading]⚠ Read this before installing: the executable[/heading]
+The retail Steam build of Stray ships its shipping executable wrapped in [b]SteamStub[/b]. Measured on the retail file: the [font=Courier New].text[/font] section has an entropy of [b]8.000[/b] (fully encrypted) and a SteamStub [font=Courier New].bind[/font] section is present.
+
+UE4SS works by pattern-scanning the executable image for engine signatures. When the code section is ciphertext on disk, [b]every scan fails[/b] — the log ends with [font=Courier New]Scan failed[/font] for all signatures and the Lua VM never starts.
+
+This is not a bug in this mod, and no UE4SS build avoids it. Both v3.0.1 and v4.0.0-39 were tested: both fail on the wrapped executable, both succeed on an unpacked one.
+
+[b]Therefore: this mod must be run against an unpacked copy of the shipping executable.[/b]
+This upload contains [b]no game files whatsoever[/b] — you supply your own, and you keep the original backed up. Do not touch [font=Courier New]steam_api64.dll[/font]; Steamworks and achievements go through it.
+
+If your copy is already unpacked (GOG builds, some regional builds, or already-modded setups), skip this step — just confirm that [font=Courier New].text[/font] entropy is not ~8.0 before blaming the mod.
+
+[line]
+
+[heading]Requirements[/heading]
+[list]
+[*][b]Stray[/b], PC version, UE 4.27.2, build [font=Courier New]Hk_project[/font]
+[*][b]UE4SS 4.0.0-39 (experimental)[/b] from [url=https://github.com/UE4SS-RE/RE-UE4SS]UE4SS-RE/RE-UE4SS[/url], release tag [font=Courier New]experimental-latest[/font]
+[*]An [b]unpacked[/b] [font=Courier New]Stray-Win64-Shipping.exe[/font] (see above)
+[/list]
+
+[heading]Two files — pick one[/heading]
+[list]
+[*][b]ZurgPassive-3.1.0.zip[/b] — lightweight. The Lua script plus docs. Use this if UE4SS is already installed.
+[*][b]ZurgPassive-3.1.0-full.zip[/b] — same thing bundled together with UE4SS 4.0.0-39 (MIT, unmodified except for the engine override) and an installer script.
+[/list]
+
+[line]
+
+[heading]Installation (manual)[/heading]
+Set these two paths first:
+
+[code]
+<Stray> = your install root, e.g. D:\SteamLibrary\steamapps\common\Stray
+<Win64> = <Stray>\Hk_project\Binaries\Win64
+[/code]
+
+[b]1. Install UE4SS[/b] (skip if you use the full package)
+Extract the experimental build so these land directly in [font=Courier New]<Win64>[/font]:
+
+[code]
+<Win64>\dwmapi.dll
+<Win64>\ue4ss\UE4SS.dll
+<Win64>\ue4ss\UE4SS-settings.ini
+<Win64>\ue4ss\Mods\
+[/code]
+
+[b]2. Force the engine version[/b] — this is mandatory, UE4SS cannot detect Stray on its own.
+Open [font=Courier New]<Win64>\ue4ss\UE4SS-settings.ini[/font] and set:
+
+[code]
+[EngineVersionOverride]
+MajorVersion = 4
+MinorVersion = 27
+[/code]
+
+Leaving this blank is the number one cause of a mod that does nothing. The full package already ships with it filled in.
+
+[b]3. Drop the mod in[/b] so you end up with:
+
+[code]
+<Win64>\ue4ss\Mods\ZurgPassive\scripts\main.lua
+[/code]
+
+[b]4. Enable it[/b] — append this line to [font=Courier New]<Win64>\ue4ss\Mods\mods.txt[/font]:
+
+[code]
+ZurgPassive : 1
+[/code]
+
+Or just overwrite the existing [font=Courier New]mods.txt[/font] with the one included here.
+
+[b]5. Verify[/b]
+Launch the game and open [font=Courier New]<Win64>\ue4ss\UE4SS.log[/font]. You should find:
+
+[code]
+[ZurgPassive]  ZurgPassive v3.1.0 loaded
+[/code]
+
+And once you reach a Zurg area:
+
+[code]
+[ZurgPassive] Zurg class detected: BP_ZurgPawnSlave_C
+[ZurgPassive] ACTIVE -- the cat can no longer be grabbed
+[/code]
+
+No such lines means it is not loading — check step 1 ([font=Courier New]dwmapi.dll[/font] really in [font=Courier New]<Win64>[/font]?) and step 2 (engine override filled in?).
+
+[line]
+
+[heading]In-game keys[/heading]
+[table]
+[tr][th]Key[/th][th]Action[/th][/tr]
+[tr][td][b]F7[/b][/td][td]Enable / disable the mod live[/td][/tr]
+[tr][td][b]F9[/b][/td][td]Additionally freeze Zurg actor tick. Stronger, but some scripted chase segments expect the Zurg to keep moving — leave it off unless you need it.[/td][/tr]
+[/table]
+
+[line]
+
+[heading]Achievements[/heading]
+Both Zurg-related achievements stay obtainable, and this was a hard design constraint from day one:
+
+[list]
+[*][b]Catch Me If You Can[/b] — finish the sewer chase without being caught. The grab chain is severed at the collision layer, so the condition holds. (Suppressing Zurg aggression is in fact the standard way people earn this one.)
+[*][b]Pacifist[/b] — kill no Zurgs. This mod never touches health, damage, death handling or actor destruction, and UV lamps still kill Zurgs exactly as before.
+[/list]
+
+[font=Courier New]steam_api64.dll[/font] is never touched, so stat and achievement submission are unaffected.
+
+[line]
+
+[heading]How it works[/heading]
+Two writes per Zurg, re-applied every 3 seconds:
+
+[list=1]
+[*][font=Courier New]RootComponent:SetCollisionResponseToChannel(ECC_Pawn, Ignore)[/font]
+Kills contact generation between the Zurg and any Pawn, so grab and attack traces have nothing to originate from. World-static collision is untouched, which means the Zurg keeps standing on the ground instead of being dropped out of the world and destroyed by the engine.
+[*][font=Courier New]m_initialSwarmState = 14[/font] ([font=Courier New]EZurgState::ZurgState_None[/font])
+Enum field, uint8 underneath. Keeps the swarm from self-arming into [font=Courier New]Chasing[/font] / [font=Courier New]Attacking[/font].
+[/list]
+
+[b]What it deliberately does NOT do:[/b] write [font=Courier New]LockedOnThisTarget[/font] (@0x0520) or [font=Courier New]AttackTargetActor[/font] (@0x06D8). Those are [font=Courier New]TObjectPtr[/font] ([font=Courier New]FObjectPtrProperty[/font]) on UE4.27, and UE4SS 4.0.0-39 has incomplete support for that property type — reading or writing them through the Lua bindings hard-crashes the process (reproduced twice during development, crash dumps kept). This mod contains [b]zero[/b] object-pointer access as a result.
+
+Every field name and offset below came from a live property dump of the running game, not from guesswork:
+
+[table]
+[tr][th]Class[/th][th]Field[/th][th]Type[/th][th]Offset[/th][/tr]
+[tr][td][font=Courier New]BP_ZurgPawn_Leader_C[/font][/td][td]LockedOnThisTarget[/td][td]ObjectProperty[/td][td]0x0520[/td][/tr]
+[tr][td][font=Courier New]ZurgPawnLeader[/font][/td][td]m_initialSwarmState[/td][td]EnumProperty[/td][td]0x02E8[/td][/tr]
+[tr][td][font=Courier New]ZurgPawnLeader[/font][/td][td]m_currentState[/td][td]EnumProperty[/td][td]0x0378[/td][/tr]
+[tr][td][font=Courier New]ZurgPawnLeader[/font][/td][td]m_cachedPlayerCatPawn[/td][td]ObjectProperty[/td][td]0x0338[/td][/tr]
+[tr][td][font=Courier New]BP_ZurgPawnSlave_C[/font][/td][td]AttackTargetActor[/td][td]ObjectProperty[/td][td]0x06D8[/td][/tr]
+[/table]
+
+[line]
+
+[heading]Known issues[/heading]
+[list]
+[*][b]Zurg does not move at all[/b] in some areas — that is the [b]F9[/b] hard freeze. Keep it off for scripted chase sequences.
+[*]Crash on load with this mod enabled: set [font=Courier New]ZurgPassive : 0[/font] in [font=Courier New]mods.txt[/font] and post the last 20 lines of [font=Courier New]UE4SS.log[/font].
+[*]Other UE4SS mods for Stray are almost nonexistent because of the DRM situation above; if you hit a conflict it is nearly always [font=Courier New]mods.txt[/font] ordering.
+[/list]
+
+[heading]Uninstall[/heading]
+[list=1]
+[*]Delete [font=Courier New]<Win64>\ue4ss\Mods\ZurgPassive\[/font]
+[*]Remove the [font=Courier New]ZurgPassive : 1[/font] line from [font=Courier New]mods.txt[/font]
+[*]To remove UE4SS entirely: delete [font=Courier New]<Win64>\ue4ss\[/font] and [font=Courier New]<Win64>\dwmapi.dll[/font], then restore your backed-up [font=Courier New]Stray-Win64-Shipping.exe[/font]
+[/list]
+
+[line]
+
+[heading]Credits[/heading]
+[list]
+[*][b]UE4SS[/b] — Narknon and the RE-UE4SS contributors (MIT). Bundled as a dependency only, unmodified apart from the engine-version override.
+[*][b]Steamless[/b] — atom0s, for the unpacking tooling used during development. Not redistributed here.
+[*]Field and offset research plus the Lua implementation — [b]WorkBuddy AI[/b]
+[/list]
+
+[b]License:[/b] MIT. Reuse, modify and reupload with credit; a link back to this page is appreciated.
+This mod distributes no game files, and none may be added to it.
