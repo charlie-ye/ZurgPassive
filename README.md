@@ -31,7 +31,7 @@ Grab a build from [**Releases**](../../releases/latest):
 
 | Package | Size | When to use |
 |---|---|---|
-| `ZurgPassive-<ver>-full.zip` | ~8.4 MB | Recommended. Bundles UE4SS 4.0.0-39 plus installers and docs |
+| `ZurgPassive-<ver>-full.zip` | ~8.4 MB | Recommended. Bundles UE4SS 4.0.0-39 plus the mod and docs |
 | `ZurgPassive-<ver>.zip` | ~13 KB | You already have UE4SS installed — Lua script, `mods.txt`, docs only |
 
 Neither package contains a single game file.
@@ -159,7 +159,6 @@ Grab chain: `LockedOnThisTarget → Chasing → Attacking → Grabbing`. The `EZ
 ```
 mod/ZurgPassive/scripts/main.lua   the entire mod
 mods.txt                           drop-in replacement for UE4SS's mods.txt
-installer/                         Windows .bat installers (auto-locate the game)
 docs/nexus-description.bbcode      Nexus Mods description body (BBCode)
 docs/nexus-upload-guide.md         Nexus upload checklist (Chinese)
 docs/UE4SS-LICENSE.txt             UE4SS MIT license text

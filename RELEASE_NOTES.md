@@ -6,7 +6,7 @@ Zurgs can no longer detect, collide with, or grab the cat. Achievements stay int
 
 | File | Size | Contents |
 |---|---|---|
-| `ZurgPassive-3.1.0-full.zip` | 8.4 MB | **Recommended.** UE4SS 4.0.0-39 (MIT) + mod + `安装到Stray.bat` + `卸载.bat` + docs |
+| `ZurgPassive-3.1.0-full.zip` | 8.4 MB | **Recommended.** UE4SS 4.0.0-39 (MIT) + mod + docs |
 | `ZurgPassive-3.1.0.zip` | 13 KB | UE4SS already installed? Script, `mods.txt` and docs only |
 
 Neither archive contains a single game file. The mod itself is MIT.

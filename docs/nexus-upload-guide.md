@@ -47,7 +47,7 @@ Nexus 官网 → `Games` → 搜索 **Stray** → `Add Mod`。
 文件说明（File description）建议分别写：
 
 - 轻量包：`Requires UE4SS 4.0.0-39 already installed. Contains the Lua script, mods.txt and documentation only.`
-- 完整包：`Bundles UE4SS 4.0.0-39 (MIT, unmodified apart from EngineVersionOverride=4.27), the mod, and an installer .bat. Still requires an unpacked Stray-Win64-Shipping.exe.`
+- 完整包：`Bundles UE4SS 4.0.0-39 (MIT, unmodified apart from EngineVersionOverride=4.27), the mod and documentation. Still requires an unpacked Stray-Win64-Shipping.exe.`
 
 ---
 
